@@ -33,7 +33,7 @@ jobs:
       - run: npm ci
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 3.6.0
       - name: Sobe o Supabase local com as migrações
         run: supabase start -x studio,logflare,vector,edge-runtime,mailpit,imgproxy,postgres-meta,supavisor,realtime
       - name: Testes de segurança (RLS, 2FA, prontuário imutável)
