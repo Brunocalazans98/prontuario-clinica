@@ -7,7 +7,8 @@ if(!PUB||!SEC){console.error("Defina SUPABASE_PUBLISHABLE_KEY e SUPABASE_SECRET_
 const admin = createClient(URL, SEC, { auth: { persistSession: false } });
 function b32(s){const a="ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";let bits="";for(const c of s.replace(/=+$/,""))bits+=a.indexOf(c).toString(2).padStart(5,"0");const out=[];for(let i=0;i+8<=bits.length;i+=8)out.push(parseInt(bits.slice(i,i+8),2));return Buffer.from(out);}
 function totp(secret){const c=Buffer.alloc(8);c.writeBigUInt64BE(BigInt(Math.floor(Date.now()/30000)));const h=crypto.createHmac("sha1",b32(secret)).update(c).digest();const o=h[19]&15;return String((h.readUInt32BE(o)&0x7fffffff)%1e6).padStart(6,"0");}
-let ok=0, fail=0; const check=(n,c)=>{c?ok++:fail++;console.log(c?"OK  ":"FAIL",n);};
+let ok=0, fail=0;
+const check=(n,c)=>{ if (c) ok++; else fail++; console.log(c?"OK  ":"FAIL",n); };
 async function usuario(email){
   await admin.auth.admin.createUser({email,password:"Senha-Teste-123",email_confirm:true});
   const c=createClient(URL,PUB,{auth:{persistSession:false}});

@@ -2,7 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  cacheComponents: true,
+  // Desligado: o adaptador da Cloudflare ainda não suporta Cache Components por completo,
+  // e todas as telas são privadas e dinâmicas.
+  cacheComponents: false,
   async headers() {
     return [
       {
@@ -23,7 +25,6 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
@@ -35,3 +36,6 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+initOpenNextCloudflareForDev();

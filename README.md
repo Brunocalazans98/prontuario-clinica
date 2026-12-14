@@ -48,13 +48,35 @@ Testes de segurança do banco:
 SUPABASE_PUBLISHABLE_KEY=... SUPABASE_SECRET_KEY=... npm run test:seguranca
 ```
 
-## Configurar o Supabase de produção
+## Colocar no ar
 
-1. No painel do projeto (região São Paulo), em **Authentication > Sign In / Providers**, desligue **Allow new users to sign up**.
+O banco fica no Supabase (região São Paulo) e o site na Cloudflare Workers (plano gratuito). Nenhuma senha ou chave fica no código: tudo vai em configurações dos próprios serviços.
+
+### 1. Supabase (uma vez)
+
+1. Em **Authentication > Sign In / Providers**, desligue **Allow new users to sign up**.
 2. Em **Authentication > Multi-Factor**, deixe **TOTP (App Authenticator)** ativado.
-3. Em **Authentication > Users**, crie o usuário da Beatriz com uma senha forte.
-4. Aplique o banco: `npx supabase login`, `npx supabase link --project-ref <id-do-projeto>` e `npx supabase db push`.
-5. Coloque `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` nas variáveis de ambiente da hospedagem. Nunca use a chave secreta no app.
+3. Em **Authentication > Users**, crie o usuário da Beatriz com uma senha forte (12+ caracteres).
+4. Depois que o site estiver no ar, em **Authentication > URL Configuration**, coloque o endereço do site em **Site URL**.
+
+### 2. GitHub: aplicar o banco automaticamente
+
+Em **Settings > Secrets and variables > Actions** deste repositório, crie os segredos:
+
+| Segredo | Onde pegar |
+| --- | --- |
+| `SUPABASE_ACCESS_TOKEN` | supabase.com > Account > Access Tokens > Generate new token |
+| `SUPABASE_PROJECT_ID` | Project Settings > General > Project ID |
+| `SUPABASE_DB_PASSWORD` | A senha do banco definida ao criar o projeto (ou redefina em Project Settings > Database) |
+
+A cada migração que entra na `main`, o workflow **Banco de produção** aplica as mudanças. Para aplicar na hora, rode-o manualmente na aba **Actions**.
+
+### 3. Cloudflare: publicar o site
+
+1. Em dash.cloudflare.com, vá em **Workers & Pages > Create > Import a repository** e escolha `prontuario-clinica`.
+2. Build command: `npx opennextjs-cloudflare build`. Deploy command: `npx opennextjs-cloudflare deploy`.
+3. Em **Build variables**, adicione `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (Supabase > Project Settings > API). Nunca use a chave secreta aqui.
+4. A cada merge na `main`, a Cloudflare publica a nova versão.
 
 No primeiro login, o app mostra um QR code para cadastrar o autenticador no celular.
 
