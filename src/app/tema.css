@@ -1,0 +1,16 @@
+/*
+ * Identidade visual.
+ * Para aplicar a identidade da Beatriz, troque só os valores abaixo
+ * (cores, fontes e raio das bordas). O resto do sistema usa estes nomes.
+ */
+:root {
+  --tema-fundo: #faf8f6;
+  --tema-superficie: #ffffff;
+  --tema-texto: #2b2724;
+  --tema-texto-suave: #756d66;
+  --tema-borda: #e6e0da;
+  --tema-primaria: #8a6a55;
+  --tema-primaria-texto: #ffffff;
+  --tema-perigo: #b42318;
+  --tema-raio: 0.75rem;
+}
